@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1216">
+  <title>Finance tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23192329'/%3E%3Cpath d='M6 9h20M6 16h13M6 23h7' stroke='%2334d399' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p id="banner" class="banner" hidden></p>
+
+  <!-- Sign in -->
+  <main id="auth" class="auth" hidden>
+    <form id="auth-form">
+      <h1 id="auth-title">Sign in</h1>
+      <p id="auth-help" class="muted"></p>
+      <label id="email-row">Email <input id="email" type="email" autocomplete="email" required></label>
+      <label id="password-row">Password <input id="password" type="password" minlength="8" required></label>
+      <button class="primary" id="auth-submit">Sign in</button>
+      <p id="auth-message" role="status"></p>
+      <div class="links">
+        <button type="button" class="link" id="auth-switch">Create an account</button>
+        <button type="button" class="link" id="auth-forgot">Forgot password?</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- The app -->
+  <div id="app" hidden>
+    <header>
+      <nav aria-label="Sections">
+        <button data-tab="budgets">Budgets</button>
+        <button data-tab="expenses">Expenses</button>
+        <button data-tab="investments">Investments</button>
+      </nav>
+      <div class="tools">
+        <button class="primary" data-act="add-expense">Add expense</button>
+        <button id="sign-out">Sign out</button>
+      </div>
+    </header>
+    <main id="view"></main>
+  </div>
+
+  <dialog id="dialog"><form id="dialog-form" method="dialog"></form></dialog>
+  <p id="toast" role="status" hidden></p>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="calc.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
